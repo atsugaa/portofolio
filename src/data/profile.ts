@@ -4,7 +4,7 @@ export const profile = {
   role: "Software Developer",
 
   headline:
-    "Mengembangkan perangkat lunak, game, aplikasi mobile, dan sistem berbasis data.",
+    "Menjelajahi berbagai sisi teknologi, dari perangkat lunak dan sains data hingga jaringan dan sistem komputer.",
 
   description:
     "Fresh graduate Teknik Informatika dengan pengalaman mengembangkan berbagai proyek dalam bidang web development, game development, aplikasi mobile, serta pengolahan dan pencarian informasi berbasis data.",

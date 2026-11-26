@@ -1,92 +1,96 @@
+
 ---
 import { profile } from "../data/profile";
+import "../styles/hero.css";
 ---
 
-<section
-  class="container flex min-h-[calc(100vh-4rem)] items-center py-16 sm:py-20 lg:py-24"
->
-  <div
-    class="grid w-full items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16"
-  >
+<section class="hero-section relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden py-6 sm:py-8 lg:min-h-[calc(100vh-5rem)]">
+  <div class="container relative mx-auto max-w-[1280px]">
 
-    <!-- Content -->
-    <div class="max-w-4xl">
+    <div class="hero-composition relative mt-4 min-h-[680px] sm:mt-6 lg:mt-2 lg:min-h-[700px]">
 
-      <p
-        class="mb-5 flex items-center gap-3 text-sm font-semibold text-[var(--primary)]"
-      >
-        <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
-        {profile.role}
-      </p>
+      <!-- Background Typography -->
+      <div class="hero-heading pointer-events-none absolute left-0 top-0 z-0 select-none">
+        <p class="text-[clamp(4rem,10vw,9rem)] font-black leading-[0.85] tracking-[-0.09em] text-[var(--foreground)]">
+          Halo,
+        </p>
 
-      <h1
-        class="text-5xl font-bold tracking-[-0.05em] sm:text-6xl lg:text-7xl xl:text-8xl"
-        style="line-height: 0.95;"
-      >
-        Halo, saya <span class="text-[var(--primary)]">{profile.name}.</span>
-      </h1>
-
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a
-          href={`${import.meta.env.BASE_URL}/documents/cv.pdf`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="button button-primary"
-        >
-          Lihat CV
-        </a>
-
-        <a
-          href="#contact"
-          class="button button-secondary"
-        >
-          Hubungi Saya
-        </a>
+        <p class="outline-text ml-[8vw] mt-2 whitespace-nowrap text-[clamp(4rem,10vw,9rem)] font-black leading-[0.85] tracking-[-0.09em]">
+          Saya {profile.name}
+        </p>
       </div>
 
-    </div>
+      <!-- Editorial Headline -->
+      <div class="hero-intro absolute z-20">
 
+        <div class="headline-line headline-line-top"></div>
 
-    <!-- Avatar -->
-    <div class="flex justify-center lg:justify-end">
+        <p class="headline-text">
+          {profile.headline}
+        </p>
 
-      <div class="relative">
+        <div class="headline-line headline-line-bottom"></div>
 
-        <!-- Decorative Circle -->
-        <div
-          class="absolute -right-5 -top-5 h-28 w-28 rounded-full bg-[var(--accent)]/20 blur-2xl"
-        ></div>
+      </div>
 
-        <div
-          class="absolute -bottom-5 -left-5 h-24 w-24 rounded-full bg-[var(--primary)]/15 blur-2xl"
-        ></div>
+      <!-- Portrait -->
+      <div class="portrait absolute right-[2%] top-[3%] z-10 w-[55%] max-w-[520px] sm:right-[5%] sm:w-[48%] lg:right-[8%] lg:top-0 lg:w-[43%]">
 
-        <!-- Avatar Background -->
-        <div
-          class="relative flex h-64 w-64 items-center justify-center rounded-full bg-gradient-to-br from-[var(--primary)]/15 to-[var(--accent)]/15 sm:h-72 sm:w-72 lg:h-80 lg:w-80"
-        >
+        <div class="polaroid-frame">
 
-          <!-- Avatar Image -->
-          <div
-            class="h-[88%] w-[88%] overflow-hidden rounded-full border-4 border-[var(--surface)] bg-[var(--surface)] shadow-2xl"
-          >
+          <!-- Image -->
+          <div class="polaroid-image">
             <img
-              src={`${import.meta.env.BASE_URL}/images/avatar.jpg`}
-              alt={`Avatar ${profile.name}`}
-              class="h-full w-full object-cover"
+              src={`${import.meta.env.BASE_URL}/images/avatar.png`}
+              alt={`Portrait ${profile.name}`}
+              fetchpriority="high"
+              class="portrait-image w-full object-contain object-top transition-transform duration-700 ease-out hover:-translate-y-1"
             />
           </div>
 
+          <!-- Polaroid Bottom -->
+          <div class="floating-note">
+
+            <p class="text-sm font-bold text-[#172033] sm:text-base">
+              {profile.role}
+            </p>
+
+            <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+
+              <!-- CV Link -->
+              <a
+                href={`${import.meta.env.BASE_URL}/documents/cv.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-link group"
+              >
+                <span>Lihat CV</span>
+
+                <svg viewBox="0 0 20 20" fill="none"
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  aria-hidden="true">
+                  <path d="M5 15L15 5M7 5H15V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+              <span class="h-4 w-px bg-[#dce3ef]"></span>
+
+              <!-- Contact Link -->
+              <a href="#contact" class="hero-link group">
+                <span>Hubungi Saya</span>
+
+                <svg viewBox="0 0 20 20" fill="none"
+                  class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true">
+                  <path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
         </div>
-
-        <!-- Small accent -->
-        <span
-          class="absolute bottom-4 right-3 h-5 w-5 rounded-full border-4 border-[var(--background)] bg-[var(--accent)]"
-        ></span>
-
       </div>
 
     </div>
-
   </div>
 </section>

@@ -1,0 +1,35 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import Maintenance from "../components/Maintenance.astro";
+import { pageStatus } from "../config/pages";
+import Navbar from "../components/Navbar.astro";
+---
+
+<Layout
+  title="Posts — Agusta"
+  description="Artikel, catatan, dan dokumentasi pembelajaran Agusta."
+>
+  <Navbar />
+  {pageStatus.posts ? (
+    <Maintenance
+      title="Halaman Posts Sedang Dikembangkan"
+      description="Halaman ini sedang dalam proses pembaruan. Silakan kembali lagi nanti."
+    />
+  ) : (
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="section-label">Writing & Notes</p>
+          <h1 class="section-title mt-3">Posts</h1>
+          <p class="mt-5 max-w-2xl leading-8 text-[var(--muted)]">
+            Artikel, catatan, dan dokumentasi mengenai teknologi,
+            pemrograman, serta hal-hal yang saya pelajari.
+          </p>
+
+          <!-- Posts content will be added here -->
+        </div>
+      </section>
+    </main>
+  )}
+</Layout>

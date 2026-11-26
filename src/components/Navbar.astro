@@ -1,38 +1,43 @@
-<header
-  class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md"
->
-  <nav class="container flex h-16 items-center justify-between">
 
-    <!-- Desktop -->
+---
+const base = import.meta.env.BASE_URL;
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const navItems = [
+  { label: "Home", href: base, path: "/" },
+  { label: "Tentang", href: `${base}/about/`, path: "/about" },
+  { label: "Proyek", href: `${base}/projects/`, path: "/projects" },
+  { label: "Keahlian", href: `${base}/skills/`, path: "/skills" },
+  { label: "Posts", href: `${base}/posts/`, path: "/posts" },
+  { label: "Kontak", href: `${base}/#contact`, path: "/contact" },
+];
+
+const isActive = (path: string) => {
+  if (path === "/") return pathname === "/";
+  if (path === "/contact") return false;
+  return pathname === path || pathname.startsWith(`${path}/`);
+};
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+  <nav class="container flex h-16 items-center justify-between">
+    <!-- Desktop Navigation -->
     <div class="hidden items-center gap-7 md:flex">
 
-      <a
-        href={`${import.meta.env.BASE_URL}/#about`}
-        class="text-sm text-[var(--muted)] transition hover:text-[var(--foreground)]"
-      >
-        Tentang
-      </a>
-
-      <a
-        href={`${import.meta.env.BASE_URL}/#projects`}
-        class="text-sm text-[var(--muted)] transition hover:text-[var(--foreground)]"
-      >
-        Proyek
-      </a>
-
-      <a
-        href={`${import.meta.env.BASE_URL}/#skills`}
-        class="text-sm text-[var(--muted)] transition hover:text-[var(--foreground)]"
-      >
-        Keahlian
-      </a>
-
-      <a
-        href={`${import.meta.env.BASE_URL}/#contact`}
-        class="text-sm text-[var(--muted)] transition hover:text-[var(--foreground)]"
-      >
-        Kontak
-      </a>
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.path) ? "page" : undefined}
+          class:list={[
+            "text-sm transition-colors duration-200",
+            isActive(item.path)
+              ? "font-semibold text-[var(--foreground)]"
+              : "text-[var(--muted)] hover:text-[var(--foreground)]",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
 
       <!-- Theme Toggle -->
       <button
@@ -41,201 +46,80 @@
         aria-label="Aktifkan dark mode"
         class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:border-[var(--primary)]/40 hover:text-[var(--foreground)]"
       >
-        <!-- Moon -->
-        <svg
-          id="theme-icon-moon"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M21 12.79A9 9 0 1 1 11.21 3
-              7 7 0 0 0 21 12.79Z"
-          />
+        <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
         </svg>
 
-        <!-- Sun -->
-        <svg
-          id="theme-icon-sun"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          class="hidden h-5 w-5"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-
-          <path
-            stroke-linecap="round"
-            d="M12 2v2
-              M12 20v2
-              M4.93 4.93l1.41 1.41
-              M17.66 17.66l1.41 1.41
-              M2 12h2
-              M20 12h2
-              M4.93 19.07l1.41-1.41
-              M17.66 6.34l1.41-1.41"
-          />
+        <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="hidden h-5 w-5" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path stroke-linecap="round" d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M4.93 19.07l1.41-1.41 M17.66 6.34l1.41-1.41"/>
         </svg>
       </button>
-
     </div>
 
     <!-- Mobile Actions -->
     <div class="flex items-center gap-2 md:hidden">
 
-      <!-- Theme Toggle -->
       <button
         id="theme-toggle-mobile"
         type="button"
         aria-label="Aktifkan dark mode"
-        class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:text-[var(--foreground)]"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)]"
       >
-        <!-- Moon -->
-        <svg
-          id="theme-icon-moon-mobile"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M21 12.79A9 9 0 1 1 11.21 3
-              7 7 0 0 0 21 12.79Z"
-          />
+        <svg id="theme-icon-moon-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
         </svg>
 
-        <!-- Sun -->
-        <svg
-          id="theme-icon-sun-mobile"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          class="hidden h-5 w-5"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-
-          <path
-            stroke-linecap="round"
-            d="M12 2v2
-              M12 20v2
-              M4.93 4.93l1.41 1.41
-              M17.66 17.66l1.41 1.41
-              M2 12h2
-              M20 12h2
-              M4.93 19.07l1.41-1.41
-              M17.66 6.34l1.41-1.41"
-          />
+        <svg id="theme-icon-sun-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="hidden h-5 w-5" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path stroke-linecap="round" d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M4.93 19.07l1.41-1.41 M17.66 6.34l1.41-1.41"/>
         </svg>
       </button>
 
-      <!-- Menu -->
       <button
         id="menu-button"
         type="button"
         aria-label="Buka menu"
         aria-expanded="false"
-        class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition hover:text-[var(--foreground)]"
+        aria-controls="mobile-menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)]"
       >
-        <!-- Menu Icon -->
-        <svg
-          id="menu-icon-open"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          class="h-5 w-5"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            d="M4 7h16M4 12h16M4 17h16"
-          />
+        <svg id="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true">
+          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
 
-        <!-- Close Icon -->
-        <svg
-          id="menu-icon-close"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          class="hidden h-5 w-5"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            d="M6 6l12 12M18 6L6 18"
-          />
+        <svg id="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="hidden h-5 w-5" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
         </svg>
       </button>
-
     </div>
-
   </nav>
 
   <!-- Mobile Menu -->
-  <div
-    id="mobile-menu"
-    class="hidden border-t border-[var(--border)] bg-[var(--background)] md:hidden"
-  >
-    <div class="container flex flex-col py-4">
+  <div id="mobile-menu" class="hidden border-t border-[var(--border)] bg-[var(--background)] md:hidden">
+    <div class="container flex flex-col py-3">
 
-      <a
-        href={`${import.meta.env.BASE_URL}/#about`}
-        class="border-b border-[var(--border)] py-4 text-sm"
-      >
-        Tentang
-      </a>
-
-      <a
-        href={`${import.meta.env.BASE_URL}/#projects`}
-        class="border-b border-[var(--border)] py-4 text-sm"
-      >
-        Proyek
-      </a>
-
-      <a
-        href={`${import.meta.env.BASE_URL}/#skills`}
-        class="border-b border-[var(--border)] py-4 text-sm"
-      >
-        Keahlian
-      </a>
-
-      <a
-        href={`${import.meta.env.BASE_URL}/#contact`}
-        class="py-4 text-sm"
-      >
-        Kontak
-      </a>
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.path) ? "page" : undefined}
+          class:list={[
+            "border-b border-[var(--border)] py-4 text-sm transition-colors last:border-0",
+            isActive(item.path)
+              ? "font-semibold text-[var(--primary)]"
+              : "text-[var(--muted)] hover:text-[var(--foreground)]",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
 
     </div>
   </div>
 </header>
 
 <script>
-  // --------------------------------
   // Theme Toggle
-  // --------------------------------
-
   const themeButtons = [
     document.getElementById("theme-toggle"),
     document.getElementById("theme-toggle-mobile"),
@@ -252,32 +136,22 @@
   ];
 
   function updateThemeIcon() {
-    const isDark =
-      document.documentElement.dataset.theme === "dark";
+    const isDark = document.documentElement.dataset.theme === "dark";
 
-    moonIcons.forEach((icon) => {
-      icon?.classList.toggle("hidden", isDark);
-    });
-
-    sunIcons.forEach((icon) => {
-      icon?.classList.toggle("hidden", !isDark);
-    });
+    moonIcons.forEach((icon) => icon?.classList.toggle("hidden", isDark));
+    sunIcons.forEach((icon) => icon?.classList.toggle("hidden", !isDark));
 
     themeButtons.forEach((button) => {
       button?.setAttribute(
         "aria-label",
-        isDark
-          ? "Aktifkan light mode"
-          : "Aktifkan dark mode"
+        isDark ? "Aktifkan light mode" : "Aktifkan dark mode"
       );
     });
   }
 
   themeButtons.forEach((button) => {
     button?.addEventListener("click", () => {
-      const isDark =
-        document.documentElement.dataset.theme === "dark";
-
+      const isDark = document.documentElement.dataset.theme === "dark";
       const theme = isDark ? "light" : "dark";
 
       document.documentElement.dataset.theme = theme;
@@ -289,47 +163,29 @@
 
   updateThemeIcon();
 
-
-  // --------------------------------
   // Mobile Menu
-  // --------------------------------
-
   const menuButton = document.getElementById("menu-button");
   const menu = document.getElementById("mobile-menu");
   const menuOpen = document.getElementById("menu-icon-open");
   const menuClose = document.getElementById("menu-icon-close");
 
+  function closeMenu() {
+    menu?.classList.add("hidden");
+    menuButton?.setAttribute("aria-expanded", "false");
+    menuOpen?.classList.remove("hidden");
+    menuClose?.classList.add("hidden");
+  }
+
   menuButton?.addEventListener("click", () => {
-    const isOpen =
-      menuButton.getAttribute("aria-expanded") === "true";
+    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
 
-    menuButton.setAttribute(
-      "aria-expanded",
-      String(!isOpen)
-    );
-
-    menu?.classList.toggle("hidden");
-
+    menuButton.setAttribute("aria-expanded", String(!isOpen));
+    menu?.classList.toggle("hidden", isOpen);
     menuOpen?.classList.toggle("hidden", !isOpen);
     menuClose?.classList.toggle("hidden", isOpen);
   });
 
-
-  // Close mobile menu after navigation
-
-  document
-    .querySelectorAll("#mobile-menu a")
-    .forEach((link) => {
-      link.addEventListener("click", () => {
-        menu?.classList.add("hidden");
-
-        menuButton?.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-        menuOpen?.classList.remove("hidden");
-        menuClose?.classList.add("hidden");
-      });
-    });
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
 </script>

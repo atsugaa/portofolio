@@ -1,0 +1,35 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import SkillGrid from "../components/SkillGrid.astro";
+import Maintenance from "../components/Maintenance.astro";
+import { pageStatus } from "../config/pages";
+import Navbar from "../components/Navbar.astro";
+---
+
+<Layout title="Keahlian — Agusta" description="Keahlian dan teknologi yang dipelajari Agusta.">
+  <Navbar />
+  {pageStatus.skills ? (
+    <Maintenance
+      title="Halaman Keahlian Sedang Dikembangkan"
+      description="Halaman ini sedang dalam proses pembaruan. Silakan kembali lagi nanti."
+    />
+  ) : (
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="section-label">Technical Expertise</p>
+          <h1 class="section-title mt-3">Keahlian Saya</h1>
+          <p class="mt-5 max-w-2xl leading-8 text-[var(--muted)]">
+            Teknologi, tools, dan bidang yang telah saya pelajari serta gunakan
+            dalam pengembangan berbagai proyek.
+          </p>
+
+          <div class="mt-12">
+            <SkillGrid />
+          </div>
+        </div>
+      </section>
+    </main>
+  )}
+</Layout>

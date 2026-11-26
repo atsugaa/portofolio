@@ -1,0 +1,35 @@
+
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import Maintenance from "../components/Maintenance.astro";
+import { pageStatus } from "../config/pages";
+import Navbar from "../components/Navbar.astro";
+---
+
+<Layout title="Proyek — Agusta" description="Kumpulan proyek yang dikembangkan Agusta.">
+  <Navbar />
+  {pageStatus.projects ? (
+    <Maintenance
+      title="Halaman Proyek Sedang Dikembangkan"
+      description="Halaman ini sedang dalam proses pembaruan. Silakan kembali lagi nanti."
+    />
+  ) : (
+    <main>
+      <section class="section">
+        <div class="container">
+          <p class="section-label">Selected Works</p>
+          <h1 class="section-title mt-3">Proyek Saya</h1>
+          <p class="mt-5 max-w-2xl leading-8 text-[var(--muted)]">
+            Berbagai proyek yang pernah saya kerjakan selama masa pendidikan,
+            pengembangan kemampuan, dan pengalaman profesional.
+          </p>
+
+          <div class="mt-12">
+            <ProjectGrid />
+          </div>
+        </div>
+      </section>
+    </main>
+  )}
+</Layout>
