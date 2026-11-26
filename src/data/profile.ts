@@ -1,7 +1,7 @@
 export const profile = {
   name: "Agusta",
 
-  role: "Software Developer",
+  role: "Programmer",
 
   headline:
     "Menjelajahi berbagai sisi teknologi, dari perangkat lunak dan sains data hingga jaringan dan sistem komputer.",

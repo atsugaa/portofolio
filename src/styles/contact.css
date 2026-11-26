@@ -1,0 +1,403 @@
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  max-width: 1050px;
+  margin-inline: auto;
+}
+
+/* ========================================
+   NOTE PAPER
+======================================== */
+
+.contact-note {
+  position: relative;
+  width: min(100%, 310px);
+  min-height: 290px;
+  justify-self: start;
+  padding: 2rem 1.8rem 1.5rem 2.8rem;
+
+  background-color: #fffdf3;
+  color: #343434;
+
+  background-image:
+    linear-gradient(
+      transparent 31px,
+      rgba(120, 155, 190, 0.22) 32px,
+      transparent 33px
+    );
+
+  background-size: 100% 32px;
+
+  box-shadow:
+    2px 5px 12px rgba(0, 0, 0, 0.09),
+    7px 12px 25px rgba(0, 0, 0, 0.05);
+
+  transform: rotate(-3deg);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+  z-index: 2;
+}
+
+.contact-note:hover {
+  transform: rotate(-1deg) translateY(-4px);
+  box-shadow:
+    3px 9px 16px rgba(0, 0, 0, 0.11),
+    9px 18px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* Garis vertikal sisi kiri seperti kertas binder */
+.contact-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 1px;
+  background: rgba(220, 100, 100, 0.4);
+}
+
+/* Lubang binder */
+.contact-note::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8e4d6;
+  box-shadow:
+    0 64px 0 #e8e4d6,
+    0 128px 0 #e8e4d6,
+    0 192px 0 #e8e4d6;
+}
+
+/* Selotip kertas */
+.contact-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 76px;
+  height: 25px;
+  background: rgba(226, 207, 157, 0.7);
+  transform: translateX(-50%) rotate(2deg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.contact-note-content {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-eyebrow {
+  margin: 0 0 0.9rem;
+  color: #99917b;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.contact-heading {
+  margin: 0;
+  color: #303a42;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.85rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+
+.contact-heading span {
+  display: block;
+  color: #b56c4d;
+  font-style: italic;
+}
+
+.contact-note-divider {
+  width: 42px;
+  height: 2px;
+  margin: 1rem 0;
+  background: #c58b68;
+}
+
+.contact-description {
+  max-width: 230px;
+  margin: 0;
+  color: #66645e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+
+.contact-mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+
+  color: #a65e42;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-decoration-color: rgba(166, 94, 66, 0.35);
+  text-underline-offset: 4px;
+
+  transition: gap 200ms ease, color 200ms ease;
+}
+
+.contact-mail-link:hover {
+  gap: 0.8rem;
+  color: #82452f;
+}
+
+.contact-mail-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact-note-number {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: #aaa18d;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ========================================
+   SOCIAL POLAROIDS
+   All classes are prefixed contact-
+   to avoid conflict with Hero styles.
+======================================== */
+
+.contact-polaroid-area {
+  min-width: 0;
+}
+
+.contact-polaroid-label {
+  margin: 0 0 1.2rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.contact-polaroid-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 1.1rem;
+  padding: 1rem 0 2rem;
+}
+
+.contact-polaroid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 126px;
+  padding: 9px 9px 0;
+
+  background: #fff;
+  color: #252525;
+
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.10),
+    0 12px 25px rgba(0, 0, 0, 0.08);
+
+  text-decoration: none;
+  transform-origin: center center;
+
+  transition:
+    transform 350ms cubic-bezier(.2, .8, .2, 1),
+    box-shadow 350ms ease;
+
+  z-index: 1;
+}
+
+.contact-polaroid:nth-child(3n) {
+  width: 116px;
+}
+
+.contact-polaroid:nth-child(4n) {
+  width: 134px;
+}
+
+/* Rotasi masing-masing foto */
+.contact-rotate-a { transform: rotate(-9deg) translateY(8px); }
+.contact-rotate-b { transform: rotate(6deg) translateY(-5px); }
+.contact-rotate-c { transform: rotate(-4deg) translateY(12px); }
+.contact-rotate-d { transform: rotate(10deg) translateY(-8px); }
+.contact-rotate-e { transform: rotate(-7deg) translateY(4px); }
+.contact-rotate-f { transform: rotate(5deg) translateY(10px); }
+.contact-rotate-g { transform: rotate(-11deg) translateY(-5px); }
+.contact-rotate-h { transform: rotate(8deg) translateY(5px); }
+.contact-rotate-i { transform: rotate(-3deg) translateY(-8px); }
+
+.contact-polaroid:hover {
+  transform: translateY(-14px) rotate(0deg) scale(1.07);
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.13),
+    0 24px 40px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+}
+
+.contact-polaroid-image {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+.contact-social-icon {
+  width: 44px;
+  height: 44px;
+  transition: transform 350ms ease;
+}
+
+.contact-polaroid:hover .contact-social-icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.contact-email-icon {
+  color: #555;
+}
+
+.contact-polaroid-arrow {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  font-size: 15px;
+
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: all 250ms ease;
+}
+
+.contact-polaroid:hover .contact-polaroid-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.contact-polaroid-caption {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+
+  color: #333;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .contact-note {
+    width: min(85%, 310px);
+    justify-self: center;
+    margin-left: -1rem;
+  }
+
+  .contact-polaroid-area {
+    width: 100%;
+  }
+
+  .contact-polaroid-label {
+    text-align: center;
+    margin-left: 0;
+  }
+
+  .contact-polaroid-container {
+    gap: 1.2rem 0.8rem;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-note {
+    width: min(90%, 290px);
+    min-height: 275px;
+    padding: 1.8rem 1.5rem 1.4rem 2.5rem;
+  }
+
+  .contact-heading {
+    font-size: 2rem;
+  }
+
+  .contact-polaroid {
+    width: 105px;
+    padding: 7px 7px 0;
+  }
+
+  .contact-polaroid:nth-child(3n) {
+    width: 98px;
+  }
+
+  .contact-polaroid:nth-child(4n) {
+    width: 110px;
+  }
+
+  .contact-social-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-polaroid-caption {
+    min-height: 32px;
+    font-size: 10px;
+  }
+
+  .contact-polaroid-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-note,
+  .contact-mail-link,
+  .contact-polaroid,
+  .contact-social-icon,
+  .contact-polaroid-arrow {
+    transition: none;
+  }
+}
